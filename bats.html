@@ -15,7 +15,32 @@ const dateFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',dateStyl
 const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 let busy=false;
 async function get(path){const r=await fetch(`${api}/${path}?type=${type}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json();}
-function showStats(s){for(const p of ['today','week','month','year'])el(p).textContent=Number(s[p]).toLocaleString('en-GB');const t=s.topSpecies;el('name').textContent=t?.common_name||'No detections today';el('scientific').textContent=t?.scientific_name||'';el('count').textContent=t?`${t.count} detection${t.count===1?'':'s'}`:'';const img=el('photo');img.hidden=true;el('photoNote').textContent=t?'Photograph unavailable':'';if(t?.image){try{const u=new URL(t.image);if(u.protocol==='https:'){img.alt=t.common_name;img.src=u.href;img.hidden=false;el('photoNote').textContent='';}}catch{}}}
+const photoCache=new Map();
+let photoKey='', photoVersion=0;
+async function lookupPhoto(name){
+  if(photoCache.has(name))return photoCache.get(name);
+  const task=(async()=>{
+    if(name==='Pipistrellus pygmaeus')return {url:'https://upload.wikimedia.org/wikipedia/commons/a/ac/Pipistrellus_pygmaeus.jpg',author:'Magne Flåten',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',source:'https://commons.wikimedia.org/wiki/File:Pipistrellus_pygmaeus.jpg'};
+    const q=new URLSearchParams({action:'query',titles:name,prop:'pageimages',piprop:'name',pilicense:'free',redirects:'1',format:'json',origin:'*'});
+    const r=await fetch('https://en.wikipedia.org/w/api.php?'+q,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Photo lookup failed');
+    const page=Object.values((await r.json()).query?.pages||{})[0];if(!page?.pageimage||page.title.toLowerCase()!==name.toLowerCase())return null;
+    const params=new URLSearchParams({action:'query',titles:'File:'+page.pageimage,prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'330',format:'json',origin:'*'});
+    const cr=await fetch('https://commons.wikimedia.org/w/api.php?'+params,{signal:AbortSignal.timeout(10000)});if(!cr.ok)throw Error('Photo metadata failed');
+    const info=Object.values((await cr.json()).query?.pages||{})[0]?.imageinfo?.[0];const m=info?.extmetadata;if(!info||!['image/jpeg','image/png','image/webp'].includes(info.mime)||!m?.Artist?.value||!m?.LicenseUrl?.value||!/^CC BY(?:-SA)? /i.test(m?.LicenseShortName?.value||''))return null;
+    const author=new DOMParser().parseFromString(m.Artist.value,'text/html').body.textContent.trim();
+    return {url:info.thumburl||info.url,author,license:m.LicenseShortName.value,licenseUrl:m.LicenseUrl.value,source:info.descriptionurl};
+  })();photoCache.set(name,task);try{return await task;}catch(e){photoCache.delete(name);throw e;}
+}
+function safeLink(label,url){const a=document.createElement('a');a.textContent=label;try{const u=new URL(url);if(u.protocol==='https:')a.href=u.href;}catch{}a.target='_blank';a.rel='noopener noreferrer';return a;}
+async function showPhoto(t){
+  const key=JSON.stringify([t?.scientific_name,t?.image]);if(key===photoKey)return;photoKey=key;const version=++photoVersion;
+  const img=el('photo'),note=el('photoNote');img.hidden=true;img.removeAttribute('src');note.textContent=t?'Photograph unavailable':'';if(!t)return;
+  function display(url){const u=new URL(url);if(u.protocol!=='https:')throw Error('Invalid image');img.alt=t.common_name+' (species reference photograph)';img.src=u.href;img.hidden=false;}
+  if(t.image){try{display(t.image);note.textContent='Species reference photograph';return;}catch{}}
+  if(!t.scientific_name)return;note.textContent='Looking up photograph…';
+  try{const p=await lookupPhoto(t.scientific_name);if(version!==photoVersion)return;if(!p){note.textContent='Photograph unavailable';return;}display(p.url);note.replaceChildren(document.createTextNode('Species reference photograph · '+p.author+' · '),safeLink(p.license,p.licenseUrl),document.createTextNode(' · '),safeLink('Source',p.source));}catch{if(version===photoVersion){note.textContent='Photograph unavailable';photoKey='';}}
+}
+function showStats(s){for(const p of ['today','week','month','year'])el(p).textContent=Number(s[p]).toLocaleString('en-GB');const t=s.topSpecies;el('name').textContent=t?.common_name||'No detections today';el('scientific').textContent=t?.scientific_name||'';el('count').textContent=t?`${t.count} detection${t.count===1?'':'s'}`:'';showPhoto(t);}
 el('photo').addEventListener('error',()=>{el('photo').hidden=true;el('photoNote').textContent='Photograph unavailable';});
 function showRecords(rows){const body=el('records');body.replaceChildren();if(!rows.length){const td=body.insertRow().insertCell();td.colSpan=4;td.textContent='No detections yet';return;}for(const d of rows){const row=body.insertRow();const dt=new Date(d.timestamp);for(const v of [dateFmt.format(dt),timeFmt.format(dt),d.common_name,d.confidence==null?'—':`${Math.round(d.confidence*100)}%`])row.insertCell().textContent=v;}}
 async function refresh(){if(busy||document.hidden)return;busy=true;try{const [s,r]=await Promise.all([get('stats'),get('detections')]);if(!Array.isArray(r)||typeof s.today!=='number')throw Error('Unexpected response');showStats(s);showRecords(r);el('status').textContent=`Last updated ${timeFmt.format(new Date())} UK time · Refreshes every minute`;}catch(e){el('status').textContent='Unable to update. Previous data, if available, is retained. Retrying automatically.';}finally{busy=false;}}
