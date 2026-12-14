@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Holies Wildlife Watch · Streatley on Thames</title><link href="style.css" rel="stylesheet"/></head><body class="homepage"><header class="hero"><nav><a class="brand" href="index.html">🌿 Holies Wildlife Watch</a><a href="history.html">History</a><a href="bats.html">Bats</a><a href="birds.html">Birds</a><a href="weather.html">Weather</a><a href="wildlife.html">Wildlife</a><a href="river.html">River</a><a href="about.html">About</a></nav><div class="hero-text"><h2 class="devhead">🚧 Website in development</h2><p class="eyebrow">Citizen science · Streatley on Thames</p><h1>Wildlife &amp; birds of the Holies</h1><p>Live and historic records of the bats, birds and wildlife that share the chalk downland, woods and riverbank of the Holies, Streatley, where the Chilterns meet the Berkshire Downs.</p><a class="btn" href="history.html">Explore the data</a></div></header><main><div class="grid monitoring-grid"><a class="card monitor-card" href="birds.html"><span class="live-status" title="Status of the data API, not individual microphones"><span aria-hidden="true" class="live-dot"></span><span class="live-label">Checking</span></span><div class="ico">🐦</div><h3>Bird records</h3><p class="monitor-subtitle">Acoustic monitoring</p><p>Red kites, kingfishers and woodland birds recorded on the Holies.</p></a><a class="card monitor-card" href="bats.html"><span class="live-status" title="Status of the data API, not individual microphones"><span aria-hidden="true" class="live-dot"></span><span class="live-label">Checking</span></span><div class="ico">🦇</div><h3>Bat records</h3><p class="monitor-subtitle">Acoustic monitoring</p><p>Recordings of pipistrelles, noctules and more along the river.</p></a></div><a class="card wide" href="history.html"><div><h2>📊 History of detections</h2><p>Browse every bat and bird detection recorded on the Holies, with dates, species and counts going back to the start of the project.</p><p class="history-stat" id="history-stat" title="Last night: 18:00–06:00 UK time">Loading detection statistics…</p></div><span class="btn" style="margin:0">View history →</span></a><div class="grid other-grid"><a class="card" href="weather.html"><div class="ico">⛅</div><h3>Local weather</h3><p>Conditions for Streatley and the Goring Gap.</p></a><a class="card" href="wildlife.html"><div class="ico">🦦</div><h3>Local wildlife from the web</h3><p>Latest sightings and news from trusted wildlife sources.</p></a><a class="card" href="river.html"><div class="ico">🌊</div><h3>Thames river level</h3><p>Live levels and flow at Goring and Streatley.</p></a><a class="card" href="about.html"><div class="ico">ℹ️</div><h3>About this project</h3><p>Who we are, how it works, and how to take part.</p></a></div></main><footer>Holies Wildlife Watch · A citizen science project · The Holies, Streatley on Thames</footer><script>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Holies Wildlife Watch · Streatley on Thames</title><link href="style.css" rel="stylesheet"/><style>
+.homepage .weather-card h3{padding-right:6rem;margin-top:0}
+.home-wx-current{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.25rem 0;color:var(--g1)}
+.home-wx-current strong{font-size:1.65rem;line-height:1.2}
+.home-wx-current span{font-size:.85rem}
+.home-wx-metrics{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.78rem;color:#3f5a48;border-top:1px solid #d5e6da;padding-top:.4rem;margin-top:.35rem}
+.home-wx-metrics b{color:var(--g1);white-space:nowrap}
+.homepage .weather-card .home-wx-note{font-size:.75rem;margin-top:.35rem;color:var(--g2)}
+</style></head><body class="homepage"><header class="hero"><nav><a class="brand" href="index.html">🌿 Holies Wildlife Watch</a><a href="history.html">History</a><a href="bats.html">Bats</a><a href="birds.html">Birds</a><a href="weather.html">Weather</a><a href="wildlife.html">Wildlife</a><a href="river.html">River</a><a href="about.html">About</a></nav><div class="hero-text"><h2 class="devhead">🚧 Website in development</h2><p class="eyebrow">Citizen science · Streatley on Thames</p><h1>Wildlife &amp; birds of the Holies</h1><p>Live and historic records of the bats, birds and wildlife that share the chalk downland, woods and riverbank of the Holies, Streatley, where the Chilterns meet the Berkshire Downs.</p><a class="btn" href="history.html">Explore the data</a></div></header><main><div class="grid monitoring-grid"><a class="card monitor-card" href="birds.html"><span class="live-status" title="Status of the data API, not individual microphones"><span aria-hidden="true" class="live-dot"></span><span class="live-label">Checking</span></span><div class="ico">🐦</div><h3>Bird records</h3><p class="monitor-subtitle">Acoustic monitoring</p><p>Red kites, kingfishers and woodland birds recorded on the Holies.</p></a><a class="card monitor-card" href="bats.html"><span class="live-status" title="Status of the data API, not individual microphones"><span aria-hidden="true" class="live-dot"></span><span class="live-label">Checking</span></span><div class="ico">🦇</div><h3>Bat records</h3><p class="monitor-subtitle">Acoustic monitoring</p><p>Recordings of pipistrelles, noctules and more along the river.</p></a></div><a class="card wide" href="history.html"><div><h2>📊 History of detections</h2><p>Browse every bat and bird detection recorded on the Holies, with dates, species and counts going back to the start of the project.</p><p class="history-stat" id="history-stat" title="Last night: 18:00–06:00 UK time">Loading detection statistics…</p></div><span class="btn" style="margin:0">View history →</span></a><div class="grid other-grid"><a class="card monitor-card weather-card" href="weather.html"><span class="live-status" id="weather-status" title="Current model-based weather forecast from Open-Meteo"><span aria-hidden="true" class="live-dot"></span><span class="live-label">Checking</span></span><h3>⛅ Local weather</h3><div class="home-wx-current"><strong id="weather-temp">—</strong><span id="weather-condition">Loading forecast…</span></div><div class="home-wx-metrics"><span>Wind <b id="weather-wind">—</b></span><span>Humidity <b id="weather-humidity">—</b></span><span>Sunset <b id="weather-sunset">—</b></span></div><p class="home-wx-note">View full weather forecast →</p></a><a class="card" href="wildlife.html"><div class="ico">🦦</div><h3>Local wildlife from the web</h3><p>Latest sightings and news from trusted wildlife sources.</p></a><a class="card" href="river.html"><div class="ico">🌊</div><h3>Thames river level</h3><p>Live levels and flow at Goring and Streatley.</p></a><a class="card" href="about.html"><div class="ico">ℹ️</div><h3>About this project</h3><p>Who we are, how it works, and how to take part.</p></a></div></main><footer>Holies Wildlife Watch · A citizen science project · The Holies, Streatley on Thames</footer><script>
 (() => {
   const api = 'https://birdnet-api.martin-jubb-mj.workers.dev/homepage';
   const line = document.getElementById('history-stat');
-  const badges = document.querySelectorAll('.live-status');
+  const badges = document.querySelectorAll('.monitoring-grid .live-status');
   let figures = [], index = 0, busy = false;
   const fmt = new Intl.NumberFormat('en-GB');
   function show() { if (figures.length) line.textContent = '● ' + figures[index]; }
@@ -39,5 +47,38 @@
   refresh();
   setInterval(refresh, 60000);
   setInterval(() => { if (!document.hidden && figures.length) { index = (index + 1) % figures.length; show(); } }, 5000);
+})();
+</script><script>
+(() => {
+const el=id=>document.getElementById('weather-'+id);
+const params=new URLSearchParams({latitude:'51.52',longitude:'-1.15',timezone:'Europe/London',wind_speed_unit:'mph',forecast_days:'1',current:'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day',daily:'sunset'});
+const conditions=c=>c===0?['☀️','Clear']:c===1?['🌤️','Mainly clear']:c===2?['⛅','Partly cloudy']:c===3?['☁️','Overcast']:c<=48?['🌫️','Fog']:c<=57?['🌦️','Drizzle']:c<=67?['🌧️','Rain']:c<=77?['❄️','Snow']:c<=82?['🌧️','Showers']:c<=86?['❄️','Snow showers']:['⛈️','Thunderstorms'];
+let busy=false;
+async function refresh(){
+ if(busy||document.hidden)return;
+ busy=true;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{signal:controller.signal});
+  if(!r.ok)throw Error('Weather unavailable');
+  const w=await r.json(),c=w.current,sunset=w.daily?.sunset?.[0];
+  if(!c||![c.temperature_2m,c.relative_humidity_2m,c.weather_code,c.wind_speed_10m,c.wind_direction_10m].every(Number.isFinite)||typeof sunset!=='string')throw Error('Invalid weather');
+  const [icon,desc]=conditions(c.weather_code);
+  el('temp').textContent=c.temperature_2m.toFixed(1)+'°C';
+  el('condition').textContent=(!c.is_day&&c.weather_code===0?'🌙':icon)+' '+desc;
+  el('wind').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(c.wind_direction_10m/45)%8]+' '+Math.round(c.wind_speed_10m)+' mph';
+  el('humidity').textContent=Math.round(c.relative_humidity_2m)+'%';
+  el('sunset').textContent=sunset.slice(11,16);
+  el('status').classList.add('online');
+  el('status').querySelector('.live-label').textContent='LIVE';
+ }catch(e){
+  el('status').classList.remove('online');
+  el('status').querySelector('.live-label').textContent='Unavailable';
+  for(const id of ['temp','wind','humidity','sunset'])el(id).textContent='—';
+  el('condition').textContent='Forecast unavailable';
+ }finally{clearTimeout(timeout);busy=false;}
+}
+refresh();setInterval(refresh,900000);
 })();
 </script></body></html>
