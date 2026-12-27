@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reviewed acoustic detections of mammals, insects and other wildlife at Holies Wildlife Watch.">
+<title>Other wildlife · Holies Wildlife Watch</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Match the compact, wider bird and bat records pages, without changing the shared stylesheet. */
+:root{--wild-green:var(--g1,#154f32);--wild-accent:var(--g3,#26bd69);--wild-muted:#52685a}
+[hidden]{display:none!important}
+.pagehead{padding-bottom:.65rem}.pagehead nav{padding-top:.5rem;padding-bottom:.5rem}.pagehead h1{font-size:clamp(1.5rem,3vw,2rem)!important;margin:.15rem 0 .3rem;line-height:1.12}.pagehead .wrap>p{font-size:.875rem;line-height:1.4}.pagehead .wrap .eyebrow{font-size:.7rem}
+main.wild-records{box-sizing:border-box;width:calc(100% - 32px);max-width:1660px;margin-inline:auto;padding:.75rem 0 1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:stretch}
+.wild-wide{grid-column:1/-1}.wild-records .status{margin:0;font-size:.78rem;line-height:1.4;color:#3f5a48}
+.wild-records .panel{min-width:0;margin:0;padding:.7rem .85rem;border-top:4px solid var(--wild-accent);border-radius:var(--r,16px)}
+.wild-records .panel h2{font-size:1.1rem;line-height:1.3;margin:0 0 .45rem}.wild-records .note{font-size:.73rem;line-height:1.45;margin:.35rem 0 0;color:var(--wild-muted)}
+.wild-notice{margin:0;background:#f0f6f2;border-left:3px solid #39764e;border-radius:4px;padding:.4rem .65rem;color:#254b35;font-size:.78rem;line-height:1.45}
+.wild-toolbar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between}
+.wild-filter,.recent-controls{display:flex;flex-wrap:wrap;gap:.25rem .45rem;align-items:center;font-size:.8rem}
+.wild-records select{font:inherit;color:var(--ink,#263b30);background:white;border:1px solid #8ca99a;border-radius:6px;padding:.3rem .55rem;max-width:100%;min-width:0}
+.wild-records select:focus-visible,.wild-records button:focus-visible,.wild-records a:focus-visible{outline:2px solid var(--wild-green);outline-offset:2px}
+.wild-records .stats-stack{min-width:0;display:grid;gap:.65rem;grid-template-rows:auto auto;align-items:stretch}
+.wild-records .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+.wild-records .stat{padding:.35rem .2rem;border-radius:8px;font-size:.75rem;line-height:1.35;text-align:center}
+.wild-records .stat b{display:block;font-size:clamp(1rem,2vw,1.5rem);line-height:1.3;font-variant-numeric:tabular-nums}
+.latest-date{font-size:.85rem;font-weight:600;color:var(--wild-green);margin:.1rem 0 .35rem}
+.latest-metrics{display:flex;flex-wrap:wrap;gap:.3rem .9rem;background:#f0f6f2;border-radius:6px;padding:.35rem .5rem;margin:0 0 .65rem;color:#254b35;font-size:.8rem}
+.latest-metrics b{font-size:1rem}
+.latest-feature{display:flex;align-items:flex-start;gap:.8rem}.latest-feature>div{min-width:0}
+.latest-feature img{width:132px;height:98px;object-fit:contain;flex-shrink:0;border-radius:7px;background:#f0f6f2}.latest-feature h3{color:var(--wild-green);font-size:1.05rem;line-height:1.25;margin:0 0 .15rem}.latest-feature p{margin:.15rem 0;font-size:.82rem;line-height:1.4}.latest-feature .note{font-size:.7rem}
+.wild-records a{color:var(--g2,#28613f)}.latest-others{border-top:1px solid #dce8df;margin:.65rem 0 0;padding-top:.45rem}
+.latest-others ul{margin:0;padding:0;list-style:none}.latest-others li{display:flex;justify-content:space-between;gap:.4rem;padding:.15rem .35rem;font-size:.8rem;background:#f4faf5;border-bottom:1px solid #e0ebe2}
+.wild-records .tablewrap,.recent-groups{max-height:340px;overflow:auto}
+.wild-records table{width:100%;min-width:0;border-collapse:collapse;font-size:.82rem;line-height:1.35}.wild-records th,.wild-records td{padding:.3rem .45rem;text-align:left;vertical-align:middle}.wild-records th{position:sticky;top:0;z-index:1;background:#174f34;color:#fff}.wild-records th:last-child,.wild-records td:last-child{text-align:right;white-space:nowrap}.wild-records tbody tr:nth-child(even){background:#f4faf5}.wild-records tbody tr{border-bottom:1px solid #dce8df}
+.wild-species{font-weight:600;color:var(--wild-green)}.wild-latin{display:block;font-size:.7rem;color:var(--wild-muted);font-style:italic}
+.recent-day{margin-bottom:.45rem}.recent-day-title{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;padding:.28rem .45rem;background:#e1efe5;border-radius:5px;color:var(--wild-green);font-size:.78rem;line-height:1.35;font-weight:700}
+.recent-day-total{font-size:.68rem;font-weight:500;white-space:nowrap;color:#3f5a48}
+.recent-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.35rem .45rem;border-bottom:1px solid #d5e6da;font-size:.82rem}
+.recent-row:nth-of-type(even){background:#f4faf5}.recent-row>span:first-child{min-width:0;overflow-wrap:anywhere}.recent-row strong{color:var(--wild-green);font-variant-numeric:tabular-nums;white-space:nowrap}.recent-category{font-size:.72rem;color:var(--wild-muted)}
+.wild-empty{padding:.7rem 0;color:var(--wild-muted);font-size:.83rem;margin:0}
+.wild-error{color:#9f2929!important;font-weight:600}
+@media(max-width:850px){main.wild-records{grid-template-columns:1fr}.wild-wide{grid-column:1}.wild-records .tablewrap,.recent-groups{max-height:320px}}
+@media(max-width:560px){main.wild-records{width:calc(100% - 20px)}.wild-records .panel{padding:.6rem}.wild-records .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.latest-feature img{width:96px;height:78px}.wild-records table{min-width:310px}.recent-day-title{flex-wrap:wrap}.recent-day-total{font-size:.66rem}.wild-filter,.recent-controls{gap:.3rem}}
+</style>
+</head>
+<body>
+<header class="pagehead">
+<nav><a class="brand" href="index.html">🌿 Holies Wildlife Watch</a><a href="history.html">History</a><a href="bats.html">Bats</a><a href="birds.html">Birds</a><a href="weather.html">Weather</a><a href="wildlife.html">Wildlife</a><a href="other-wildlife.html" aria-current="page">Other wildlife</a><a href="river.html">River</a><a href="about.html">About</a></nav>
+<div class="wrap"><p class="eyebrow">Holies Wildlife Watch</p><h1>Other wildlife</h1><p>Acoustic records of mammals, insects, amphibians and other wildlife.</p></div>
+</header>
+<main class="wild-records">
+<div class="wild-wide wild-toolbar"><p class="status" id="status" role="status">Loading reviewed detections…</p><div class="wild-filter"><label for="category">Category:</label><select id="category"><option value="all">All wildlife</option><option value="mammal">Mammals</option><option value="insect">Insects</option><option value="amphibian">Amphibians</option><option value="other">Other wildlife</option></select></div></div>
+<p class="wild-wide wild-notice">Only manually reviewed and confirmed acoustic identifications are included. Detections are not counts of individual animals; exact recording locations and times are not published.</p>
+<section class="panel" id="latestPanel">
+<h2>Latest confirmed activity</h2>
+<div id="latestContent"><p class="wild-empty">Loading…</p></div>
+</section>
+<div class="stats-stack">
+<section class="panel">
+<h2>Detection totals</h2>
+<div class="stats"><div class="stat"><b id="today">—</b>Today</div><div class="stat"><b id="week">—</b>This week</div><div class="stat"><b id="month">—</b>This month</div><div class="stat"><b id="year">—</b>This year</div></div>
+<p class="note">UK local time · Week starts Monday · All time: <b id="allTotal">—</b> confirmed detections.</p>
+</section>
+<section class="panel">
+<h2>Species diversity</h2>
+<div class="stats"><div class="stat"><b id="divToday">—</b>Today</div><div class="stat"><b id="divWeek">—</b>This week</div><div class="stat"><b id="divMonth">—</b>This month</div><div class="stat"><b id="divYear">—</b>This year</div></div>
+<p class="note">Different species with reviewed detections · All time: <b id="allSpecies">—</b> species.</p>
+</section>
+</div>
+<section class="panel">
+<h2>Species rankings</h2>
+<div class="recent-controls"><label for="rankPeriod">Period:</label><select id="rankPeriod"><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="year" selected>This year</option><option value="all">All time</option></select></div>
+<p id="rankStatus" class="note" role="status">Loading…</p>
+<div class="tablewrap" tabindex="0" aria-label="Scrollable species rankings"><table><thead><tr><th>Rank</th><th>Species</th><th>Category</th><th>Last recorded</th><th>Detections</th></tr></thead><tbody id="rankRows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>Recent wildlife</h2>
+<div class="recent-controls"><label for="recentRange">Period:</label><select id="recentRange"><option value="7">Last 7 days</option><option value="31" selected>Last 31 days</option></select><label for="recentSort">Dates:</label><select id="recentSort"><option value="newest" selected>Newest first</option><option value="oldest">Oldest first</option></select></div>
+<p id="recentStatus" class="note" role="status">Loading…</p>
+<div class="recent-groups" id="records" tabindex="0" aria-label="Scrollable daily wildlife detections"><p class="wild-empty">Loading…</p></div>
+<p class="note">One entry per species per day. Dates without confirmed detections are omitted.</p>
+</section>
+</main>
+<footer id="project-footer" style="box-sizing:border-box;margin:0;padding:7px 10px;min-height:0;background:#173d2b;color:#d0e2d5;text-align:center;font-size:12px;line-height:18px;font-weight:400;border:0">© <span id="project-footer-year">2026</span> Holies Wildlife Watch · <a style="color:#fff;text-decoration:underline" href="about.html">About</a> · <a style="color:#fff;text-decoration:underline" href="privacy.html">Privacy Policy</a> · <a style="color:#fff;text-decoration:underline" href="mailto:holieswildlifewatch@gmail.com">Contact</a></footer>
+<script>
+"use strict";
+const api="https://birdnet-api.martin-jubb-mj.workers.dev";
+const el=id=>document.getElementById(id);
+const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const fmt=new Intl.NumberFormat("en-GB");
+const dateFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",day:"numeric",month:"short",year:"numeric"});
+const timeFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const categories={mammal:"Mammal",insect:"Insect",amphibian:"Amphibian",other:"Other"};
+const profiles={
+  "Vulpes vulpes":{
+    url:"https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/fox",
+    organisation:"Woodland Trust",
+    description:"An adaptable mammal found in woodland, farmland and urban habitats.",
+    photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Fox_%2843656090475%29.jpg/330px-Fox_%2843656090475%29.jpg",
+    author:"Mike Prince",license:"CC BY 2.0",licenseUrl:"https://creativecommons.org/licenses/by/2.0/",
+    source:"https://commons.wikimedia.org/wiki/File:Fox_(43656090475).jpg"
+  }
+};
+const count=(n,word)=>fmt.format(n)+" "+word+(n===1?"":"s");
+const speciesCount=n=>fmt.format(n)+" species";
+const date=d=>d?dateFmt.format(new Date(d+"T12:00:00Z")):"—";
+const profile=s=>Object.prototype.hasOwnProperty.call(profiles,s.scientific_name)?profiles[s.scientific_name]:null;
+const externalLink=(url,label)=>{const a=mk("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
+let recentData=null,generation=0,controller=null,lastGood=null,displayedQuery=null;
+el("project-footer-year").textContent=new Date().getFullYear();
+function query(){return {period:el("rankPeriod").value,category:el("category").value,days:el("recentRange").value}}
+function queryKey(q){return JSON.stringify(q)}
+async function get(q,signal){
+  const r=await fetch(api+"/wildlife/overview?"+new URLSearchParams(q),{cache:"no-store",credentials:"omit",signal});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const data=await r.json();
+  if(data.type!=="animal"||!data.reviewRequired||!data.totals||!data.diversity||!Array.isArray(data.species)||!Array.isArray(data.recent?.days)||
+      data.category!==q.category||data.period!==q.period)throw Error("Unexpected wildlife API response");
+  return data;
+}
+function showStats(d){
+  for(const [p,id] of [["today","Today"],["week","Week"],["month","Month"],["year","Year"]]){
+    el(p).textContent=fmt.format(d.totals[p]);el("div"+id).textContent=fmt.format(d.diversity[p]);
+  }
+  el("allTotal").textContent=fmt.format(d.totals.all);el("allSpecies").textContent=fmt.format(d.diversity.all);
+}
+function showLatest(d){
+  const target=el("latestContent");target.replaceChildren();
+  const ranked=d.species.filter(s=>s.last_date);
+  if(!ranked.length){target.append(mk("p","No confirmed detections for this category yet.","wild-empty"));return}
+  const newest=ranked.reduce((a,s)=>a>s.last_date?a:s.last_date,"");
+  const recentDay=d.recent.days.find(x=>x.date===newest);
+  const species=(recentDay?recentDay.species.slice().sort((a,b)=>b.count-a.count||a.common_name.localeCompare(b.common_name)):ranked.filter(s=>s.last_date===newest).sort((a,b)=>a.common_name.localeCompare(b.common_name)));
+  target.append(mk("p",(newest===d.today?"Today · ":"Most recent active day · ")+date(newest),"latest-date"));
+  const metrics=mk("div",undefined,"latest-metrics");
+  if(recentDay)metrics.append(mk("span",count(recentDay.totalDetections,"detection")));
+  else metrics.append(mk("span","Outside the last 31 days"));
+  metrics.append(mk("span",speciesCount(new Set(species.map(s=>s.scientific_name)).size)));
+  target.append(metrics);
+  const s=species[0],p=profile(s),row=mk("div",undefined,"latest-feature"),content=mk("div");
+  if(p?.photo){
+    const img=mk("img");img.alt=s.common_name+" — reference photograph, not taken at Holies";img.src=p.photo;img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove();credit.remove()};row.append(img);
+    const credit=mk("p",undefined,"note photo-credit");
+    credit.append(document.createTextNode("Reference photograph · "+p.author+" · "),externalLink(p.licenseUrl,p.license),document.createTextNode(" · "),externalLink(p.source,"Source"));
+    content.append(mk("h3",s.common_name),mk("p",s.scientific_name,"wild-latin"),mk("p",categories[s.category]||"Other"));
+    if(recentDay)content.append(mk("p",count(s.count,"detection")+" that day"));
+    if(p.description)content.append(mk("p",p.description));
+    content.append(externalLink(p.url,"Species information · "+p.organisation),credit);
+  }else{
+    content.append(mk("h3",s.common_name),mk("p",s.scientific_name,"wild-latin"),mk("p",categories[s.category]||"Other"));
+    if(recentDay)content.append(mk("p",count(s.count,"detection")+" that day"));
+    if(p?.url)content.append(externalLink(p.url,"Species information · "+p.organisation));
+  }
+  row.append(content);target.append(row);
+  if(species.length>1){
+    const others=mk("div",undefined,"latest-others"),ul=mk("ul");
+    others.append(mk("p","Other species recorded that day","note"));
+    for(const item of species.slice(1)){
+      const li=mk("li"),label=mk("span",item.common_name);
+      li.append(label);if(recentDay)li.append(mk("b",fmt.format(item.count)));ul.append(li)
+    }
+    others.append(ul);target.append(others)
+  }
+}
+function showRanks(d){
+  const body=el("rankRows");body.replaceChildren();
+  el("rankStatus").textContent=speciesCount(new Set(d.species.map(s=>s.scientific_name)).size)+" identified";
+  if(!d.species.length){const tr=mk("tr"),td=mk("td","No confirmed detections in this period.","wild-empty");td.colSpan=5;tr.append(td);body.append(tr);return}
+  d.species.forEach((s,i)=>{
+    const tr=mk("tr"),name=mk("td"),p=profile(s);
+    if(p?.url){const a=externalLink(p.url,s.common_name);a.className="wild-species";name.append(a)}else{name.append(mk("span",s.common_name,"wild-species"))}
+    name.append(mk("small",s.scientific_name,"wild-latin"));
+    tr.append(mk("td",String(i+1)),name,mk("td",categories[s.category]||"Other"),mk("td",date(s.last_date)),mk("td",fmt.format(s.count)));body.append(tr);
+  })
+}
+function showRecent(){
+  if(!recentData)return;
+  const d=recentData,records=el("records"),days=d.days.slice().sort((a,b)=>el("recentSort").value==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+  records.replaceChildren();
+  el("recentStatus").textContent=count(days.length,"active day")+" · "+date(d.start)+" – "+date(d.end);
+  if(!days.length){records.append(mk("p","No confirmed detections in this date range.","wild-empty"));return}
+  for(const day of days){
+    const section=mk("section",undefined,"recent-day"),heading=mk("div",undefined,"recent-day-title");
+    heading.append(mk("span",date(day.date)),mk("span",count(day.totalDetections,"detection")+" · "+speciesCount(day.uniqueSpecies),"recent-day-total"));section.append(heading);
+    for(const s of day.species.slice().sort((a,b)=>a.count-b.count||a.common_name.localeCompare(b.common_name))){
+      const row=mk("div",undefined,"recent-row"),label=mk("span"),p=profile(s);
+      if(p?.url)label.append(externalLink(p.url,s.common_name));else label.append(mk("span",s.common_name,"wild-species"));
+      label.append(document.createTextNode(" · "),mk("span",categories[s.category]||"Other","recent-category"));
+      row.append(label,mk("strong",fmt.format(s.count)));section.append(row);
+    }
+    records.append(section);
+  }
+}
+function pending(){
+  for(const id of ["today","week","month","year","divToday","divWeek","divMonth","divYear","allTotal","allSpecies"])el(id).textContent="—";
+  el("latestContent").replaceChildren(mk("p","Loading…","wild-empty"));el("rankRows").replaceChildren();
+  el("rankStatus").textContent="Loading…";el("recentStatus").textContent="Loading…";el("records").replaceChildren(mk("p","Loading…","wild-empty"));recentData=null;
+}
+async function refresh(){
+  const q=query(),qk=queryKey(q),seq=++generation;
+  if(controller)controller.abort();
+  controller=new AbortController();
+  const requestController=controller,signal=requestController.signal,timeout=setTimeout(()=>requestController.abort(),15000);
+  if(displayedQuery!==qk){displayedQuery=null;pending();el("status").textContent="Loading reviewed detections…"}
+  el("status").classList.remove("wild-error");
+  try{
+    // Keep the latest activity independent of the rankings and recent-list date filters.
+    const latestQuery={period:"all",category:q.category,days:"31"};
+    const current=get(q,signal);
+    const [d,latest]=await Promise.all([current,q.period==="all"&&q.days==="31"?current:get(latestQuery,signal)]);
+    if(seq!==generation)return;
+    showStats(d);showLatest(latest);showRanks(d);recentData=d.recent;showRecent();
+    lastGood=new Date();displayedQuery=qk;
+    el("status").textContent="Last updated "+timeFmt.format(lastGood)+" UK time · Refreshes every 2 minutes";
+  }catch(e){
+    if(seq!==generation)return;
+    el("status").classList.add("wild-error");
+    if(displayedQuery===qk&&lastGood)el("status").textContent="Unable to refresh · Last successful update "+timeFmt.format(lastGood)+" UK time";
+    else{
+      pending();el("latestContent").replaceChildren(mk("p","Wildlife records are temporarily unavailable.","wild-empty"));
+      el("rankStatus").textContent="Unable to load rankings";el("recentStatus").textContent="Unable to load recent detections";
+      el("records").replaceChildren(mk("p","Please try again shortly.","wild-empty"));
+      el("status").textContent="Unable to load wildlife data. Refreshing automatically.";
+    }
+  }finally{clearTimeout(timeout);if(seq===generation)controller=null}
+}
+for(const id of ["category","rankPeriod","recentRange"])el(id).addEventListener("change",refresh);
+el("recentSort").addEventListener("change",showRecent);
+refresh();setInterval(()=>{if(!document.hidden)refresh()},120000);
+</script>
+</body>
+</html>
