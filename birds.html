@@ -3,21 +3,58 @@
 <style>.species{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}.species img{width:220px;height:160px;object-fit:contain;border-radius:12px;background:var(--g4)}.tablewrap{max-height:420px;overflow:auto}thead th{position:sticky;top:0}.status{margin-bottom:1rem;color:#3f5a48}.species h3{color:var(--g1);font-size:1.5rem}[hidden]{display:none!important}@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.species img{max-width:100%}}
 /* Compact records pages; shared stylesheet unchanged */
 .pagehead{padding-bottom:.65rem}.pagehead nav{padding-top:.5rem;padding-bottom:.5rem}.pagehead h1{font-size:clamp(1.5rem,3vw,2rem)!important;margin:.15rem 0 .3rem;line-height:1.12}.pagehead .wrap>p{font-size:.875rem;line-height:1.4}.pagehead .wrap .eyebrow{font-size:.7rem}
-main{padding: .75rem 3vw 1rem;max-width:1300px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}.status{grid-column:1/-1;margin:0;font-size:.78rem;line-height:1.4}.panel{min-width:0;margin:0;padding:.7rem .85rem;border-top:4px solid var(--g3);border-radius:var(--r)}.panel h2{font-size:1.1rem;line-height:1.3;margin:0 0 .45rem}.species{gap:.7rem;flex-wrap:nowrap;min-height:82px}.species img{width:112px;height:82px;flex-shrink:0;object-fit:contain;border-radius:8px}.species>div{min-width:0;overflow-wrap:anywhere}.species h3{font-size:1.05rem;line-height:1.25}.species p{font-size:.85rem;line-height:1.35}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}.stat{padding:.35rem .2rem;border-radius:8px;font-size:.75rem;line-height:1.35}.stat b{font-size:clamp(1rem,2vw,1.5rem);line-height:1.3}.note{font-size:.73rem;line-height:1.35;margin-top:.35rem}.tablewrap{max-height:330px;overflow:auto}table{min-width:0;font-size:.82rem;line-height:1.35}th,td{padding:.3rem .45rem}thead th{z-index:1}#rankPeriod{font-size:.8rem!important;padding:.25rem .45rem!important;margin-bottom:.25rem!important}label[for=rankPeriod]{font-size:.8rem}#rankStatus{margin-bottom:.3rem}.panel:has(#div-today){grid-column:1/-1}.panel:has(#records):last-child{align-self:start}body:has(#rankRows) .panel:has(#records){grid-column:auto}body:not(:has(#rankRows)) .panel:has(#records){grid-column:1/-1}
+main{padding-top:.75rem;padding-bottom:1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}.status{grid-column:1/-1;margin:0;font-size:.78rem;line-height:1.4}.panel{min-width:0;margin:0;padding:.7rem .85rem;border-top:4px solid var(--g3);border-radius:var(--r)}.panel h2{font-size:1.1rem;line-height:1.3;margin:0 0 .45rem}.species{gap:.7rem;flex-wrap:nowrap;min-height:82px}.species img{width:112px;height:82px;flex-shrink:0;object-fit:contain;border-radius:8px}.species>div{min-width:0;overflow-wrap:anywhere}.species h3{font-size:1.05rem;line-height:1.25}.species p{font-size:.85rem;line-height:1.35}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}.stat{padding:.35rem .2rem;border-radius:8px;font-size:.75rem;line-height:1.35}.stat b{font-size:clamp(1rem,2vw,1.5rem);line-height:1.3}.note{font-size:.73rem;line-height:1.35;margin-top:.35rem}.tablewrap{max-height:330px;overflow:auto}table{min-width:0;font-size:.82rem;line-height:1.35}th,td{padding:.3rem .45rem}thead th{z-index:1}#rankPeriod{font-size:.8rem!important;padding:.25rem .45rem!important;margin-bottom:.25rem!important}label[for=rankPeriod]{font-size:.8rem}#rankStatus{margin-bottom:.3rem}.panel:has(#records):last-child{align-self:start}body:has(#rankRows) .panel:has(#records){grid-column:auto}body:not(:has(#rankRows)) .panel:has(#records){grid-column:1/-1}
+@media(max-width:960px){main{padding-left:3vw;padding-right:3vw}}
 @media(max-width:850px){main{grid-template-columns:1fr}.panel{grid-column:1!important}.tablewrap{max-height:320px}}@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.species img{width:90px;height:72px}.panel{padding:.6rem}.tablewrap table{min-width:340px}}
 main{align-items:stretch}.panel:has(#records):last-child{align-self:stretch}th,td{padding:.22rem .4rem}.rank-name{display:flex;align-items:center;gap:.4rem}.rank-name img{width:32px;height:32px;object-fit:cover;border-radius:5px;flex:none}.rank-name small{display:block;font-size:.65rem;line-height:1.2;color:#52685a}.rank-name a{color:var(--g2)}#description{margin-top:.25rem}#historyLink{font-size:.75rem;color:var(--g2)}
-/* Match the homepage desktop width; retain existing mobile rules. */
-@media (min-width: 961px) {
-  main { width: 90%; max-width: 1700px; padding-left: 0; padding-right: 0; }
-}
+/* Paired statistics and compact daily species groups. */
+.stats-stack{min-width:0;display:grid;gap:.65rem;grid-template-rows:auto auto;align-items:stretch}
+.stats-stack>.panel{min-width:0}
+.recent-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem;margin-bottom:.25rem;font-size:.8rem}
+.recent-controls select{font:inherit;color:var(--ink);background:#fff;border:1px solid #8ca99a;border-radius:6px;padding:.25rem .4rem;min-width:0;max-width:100%}
+#recentStatus{margin:.25rem 0 .4rem;font-weight:600}
+.recent-groups{max-height:330px;overflow:auto}
+.recent-groups details{border-bottom:1px solid #d5e6da;font-size:.82rem;background:#fff}
+.recent-groups details:nth-of-type(even){background:#f4faf5}
+.recent-groups summary{cursor:pointer;padding:.35rem .45rem;line-height:1.4;color:var(--g1)}
+.recent-groups summary:focus-visible{outline:2px solid var(--g2);outline-offset:-2px}
+.recent-groups summary .recent-count{float:right;margin-left:.5rem;font-weight:700;color:var(--g1);font-variant-numeric:tabular-nums}
+.recent-group-title{font-weight:600;overflow-wrap:anywhere}
+.recent-detail{padding:.2rem .55rem .45rem 1rem;color:var(--ink)}
+.recent-detail .note{margin:0 0 .25rem}
+.recent-group-table{width:100%;table-layout:fixed;min-width:0;font-size:.75rem}
+.recent-group-table th,.recent-group-table td{padding:.2rem .35rem}
+.recent-group-table th{position:static}
+.recent-group-table td:last-child,.recent-group-table th:last-child{text-align:right}
+@media(max-width:850px){.recent-groups{max-height:320px}}
+@media(max-width:560px){.recent-controls{gap:.25rem}.recent-controls select{flex:1 1 auto}.recent-group-title{font-size:.8rem}.recent-groups summary{padding:.3rem .25rem}}
+
+/* One date heading per day, one expandable count per species. */
+.recent-day{margin-bottom:.45rem}
+.recent-day-title{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;padding:.28rem .45rem;background:#e1efe5;border-radius:5px;color:var(--g1);font-size:.78rem;line-height:1.35;font-weight:700}
+.recent-day-total{font-size:.68rem;font-weight:500;white-space:nowrap;color:#3f5a48}
+.recent-detail-scroll{max-height:158px;overflow:auto}
+.recent-detail button{font:inherit;font-size:.74rem;background:#f0f6f2;border:1px solid #8ca99a;border-radius:5px;padding:.22rem .45rem;margin-top:.3rem;color:var(--g1);cursor:pointer}
+.recent-detail button:disabled{opacity:.6;cursor:default}
+.recent-detail button:focus-visible{outline:2px solid var(--g2)}
+.recent-day .recent-count{min-width:2rem;text-align:right}
+@media(max-width:560px){.recent-day-title{flex-wrap:wrap}.recent-day-total{font-size:.66rem}}
 </style></head>
 <body><header class="pagehead"><nav><a class="brand" href="index.html">🌿 Holies Wildlife Watch</a><a href="history.html">History</a><a href="bats.html">Bats</a><a href="birds.html">Birds</a><a href="weather.html">Weather</a><a href="wildlife.html">Wildlife</a><a href="river.html">River</a><a href="about.html">About</a></nav><div class="wrap"><p class="eyebrow">Holies Wildlife Watch</p><h1 style="font-size:clamp(2rem,5vw,3.5rem)">Bird records</h1><p>Sightings and audio detections across woodland, downland and riverbank.</p></div></header>
 <main><p class="status" id="status" role="status">Loading live detections…</p>
 <section class="panel"><h2>Bird of the day</h2><div class="species"><img id="photo" alt="" hidden><div><h3 id="name">Loading…</h3><p><i id="scientific"></i></p><p id="count"></p><p id="description"></p><a id="historyLink" hidden>Species history →</a><p class="note" id="photoNote"></p></div></div></section>
-<section class="panel"><h2>Detection totals</h2><div class="stats"><div class="stat"><b id="today">—</b>Today</div><div class="stat"><b id="week">—</b>This week</div><div class="stat"><b id="month">—</b>This month</div><div class="stat"><b id="year">—</b>This year</div></div><p class="note">UK local time · Week starts Monday · Counts are acoustic detections, not individual animals. Totals include imported historical records and live detections.</p></section>
-<section class="panel"><h2>Species diversity</h2><div class="stats"><div class="stat"><b id="div-today">—</b>Today</div><div class="stat"><b id="div-week">—</b>This week</div><div class="stat"><b id="div-month">—</b>This month</div><div class="stat"><b id="div-year">—</b>This year</div></div><p class="note">Different species identified acoustically, including imported records. Identifications are not independently verified.</p></section>
+<div class="stats-stack"><section class="panel"><h2>Detection totals</h2><div class="stats"><div class="stat"><b id="today">—</b>Today</div><div class="stat"><b id="week">—</b>This week</div><div class="stat"><b id="month">—</b>This month</div><div class="stat"><b id="year">—</b>This year</div></div><p class="note">UK local time · Week starts Monday · Counts are acoustic detections, not individual animals. Totals include imported historical records and live detections.</p></section>
+<section class="panel"><h2>Species diversity</h2><div class="stats"><div class="stat"><b id="div-today">—</b>Today</div><div class="stat"><b id="div-week">—</b>This week</div><div class="stat"><b id="div-month">—</b>This month</div><div class="stat"><b id="div-year">—</b>This year</div></div><p class="note">Different species identified acoustically, including imported records. Identifications are not independently verified.</p></section></div>
 <section class="panel"><h2>Species rankings</h2><label for="rankPeriod">Period: </label><select id="rankPeriod" style="font:inherit;padding:.5rem;border:1px solid #8ca99a;border-radius:8px;margin-bottom:1rem"><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="year" selected>This year</option><option value="all">All time</option></select><p id="rankStatus" class="note" role="status">Loading…</p><div class="tablewrap" tabindex="0" aria-label="Scrollable species rankings"><table><thead><tr><th>Rank</th><th>Species</th><th>Detections</th></tr></thead><tbody id="rankRows"></tbody></table></div></section>
-<section class="panel"><h2>Recent birds</h2><div class="tablewrap" tabindex="0" aria-label="Scrollable recent detections"><table><thead><tr><th>Date</th><th>Time</th><th>Species</th><th>Confidence</th></tr></thead><tbody id="records"><tr><td colspan="4">Loading…</td></tr></tbody></table></div><p class="note">Latest 100 detections · Automated identifications may be incorrect.</p></section>
+<section class="panel" id="recentPanel"><h2>Recent birds</h2>
+<div class="recent-controls">
+<label for="recentRange">Period: </label><select id="recentRange"><option value="7">Last 7 days</option><option value="31" selected>Last 31 days</option><option value="90">Last 90 days</option></select>
+<label for="recentSort">Dates: </label><select id="recentSort"><option value="newest" selected>Newest first</option><option value="oldest">Oldest first</option></select>
+</div>
+<p class="note" id="recentStatus" role="status">Loading daily totals…</p>
+<div class="recent-groups" id="records" tabindex="0" aria-label="Scrollable daily species detections"><p class="note">Loading…</p></div>
+<p class="note">Dates without detections are omitted. Hover or click a species to see detection times and confidence. Counts are acoustic detections, not individual animals.</p>
+</section>
 </main><footer id="project-footer" style="box-sizing:border-box;margin:0;padding:7px 10px;min-height:0;background:#173d2b;color:#d0e2d5;text-align:center;font-size:12px;line-height:18px;font-weight:400;border:0">© <span id="project-footer-year">2026</span> Holies Wildlife Watch · <a style="color:#fff;text-decoration:underline" href="about.html">About</a> · <a style="color:#fff;text-decoration:underline" href="privacy.html">Privacy Policy</a> · <a style="color:#fff;text-decoration:underline" href="mailto:holieswildlifewatch@gmail.com">Contact</a></footer><script>document.getElementById('project-footer-year').textContent = new Date().getFullYear();</script>
 <script>
 const api='https://birdnet-api.martin-jubb-mj.workers.dev';
@@ -34,12 +71,185 @@ const el=id=>document.getElementById(id);
 const dateFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',dateStyle:'medium'});
 const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 let busy=false;
-async function get(path){const r=await fetch(`${api}/${path}?type=${type}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json();}
+async function get(path,params={}){const q=new URLSearchParams({type,...params});const r=await fetch(`${api}/${path}?${q}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json();}
 function showStats(s){for(const p of ['today','week','month','year'])el(p).textContent=Number(s[p]).toLocaleString('en-GB');const t=s.topSpecies;el('name').textContent=t?.common_name||'No detections today';el('scientific').textContent=t?.scientific_name||'';el('count').textContent=t?`${t.count} detection${t.count===1?'':'s'}`:'';const img=el('photo');img.hidden=true;el('photoNote').textContent=t?'Photograph unavailable':'';if(t?.image){try{const u=new URL(t.image);if(u.protocol==='https:'){img.alt=t.common_name;img.src=u.href;img.hidden=false;el('photoNote').textContent='';}}catch{}}}
 el('photo').addEventListener('error',()=>{el('photo').hidden=true;el('photoNote').textContent='Photograph unavailable';});
-function showRecords(rows){const body=el('records');body.replaceChildren();if(!rows.length){const td=body.insertRow().insertCell();td.colSpan=4;td.textContent='No detections yet';return;}for(const d of rows){const row=body.insertRow();const dt=new Date(d.timestamp);for(const v of [dateFmt.format(dt),timeFmt.format(dt),d.common_name,d.confidence==null?'—':`${Math.round(d.confidence*100)}%`])row.insertCell().textContent=v;}}
-async function refresh(){if(busy||document.hidden)return;busy=true;try{const [s,r]=await Promise.all([get('stats'),get('detections')]);if(!Array.isArray(r)||typeof s.today!=='number')throw Error('Unexpected response');showStats(s);decorateTop(s);showRecords(r);el('status').textContent=`Last updated ${timeFmt.format(new Date())} UK time · Refreshes every minute`;}catch(e){el('status').textContent='Unable to update. Previous data, if available, is retained. Retrying automatically.';}finally{busy=false;}}
+// A rolling list of all active days. Fetch exact individual records only
+// when a species is hovered or expanded. Details are paginated, not drawn
+// from the old site-wide latest-100 limit.
+let recentData=null,recentDaysRequest=0,recentPendingRange=null,recentSignature='';
+const recentRefreshMs=120000;
+const detailCache=new Map();
+let recentLastAttempt=0;
+function dayLabel(date){return dateFmt.format(new Date(date+'T12:00:00Z'));}
+function recentNumber(n){return Number(n).toLocaleString('en-GB');}
+function recentNote(message){
+  const p=document.createElement('p');p.className='note';p.textContent=message;return p;
+}
+function recentDetailKey(date,name,order){return JSON.stringify([date,name,order]);}
+function detailRecordTable(records){
+  const wrap=document.createElement('div');wrap.className='recent-detail-scroll';
+  const table=document.createElement('table');table.className='recent-group-table';
+  const head=table.createTHead().insertRow();
+  for(const label of ['Time (UK)','Confidence']){
+    const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);
+  }
+  const body=table.createTBody();
+  for(const row of records){
+    const tr=body.insertRow(),t=new Date(row.timestamp);
+    tr.insertCell().textContent=Number.isFinite(t.getTime())?timeFmt.format(t):'—';
+    tr.insertCell().textContent=row.confidence==null?'—':Math.round(row.confidence*100)+'%';
+  }
+  wrap.append(table);return wrap;
+}
+async function getSpeciesDetail(date,species,order,offset){
+  const name=species.scientific_name;
+  const data=await get('recent/daily/details',{date,scientific_name:name,order,offset:String(offset)});
+  if(data.date!==date||data.scientific_name!==name||data.order!==order||
+      data.offset!==offset||!Array.isArray(data.records))throw Error('Unexpected detail response');
+  return data;
+}
+function makeRecentSpecies(date,species,order,pinnedInitially=false){
+  const name=species.scientific_name;
+  const key=recentDetailKey(date,name,order);
+  const entry=document.createElement('details');entry.dataset.key=key;
+  const summary=document.createElement('summary');
+  const title=document.createElement('span');title.className='recent-group-title';
+  title.textContent=species.common_name||name||'Unknown species';
+  const count=document.createElement('span');count.className='recent-count';
+  count.textContent=recentNumber(species.count);count.setAttribute('aria-label',recentNumber(species.count)+' detections');
+  summary.append(count,title);entry.append(summary);
+  const detail=document.createElement('div');detail.className='recent-detail';
+  entry.append(detail);
+  let pinned=pinnedInitially,hoverTimer=null,loaded=false,busy=false;
+  const clearHover=()=>{if(hoverTimer!==null){clearTimeout(hoverTimer);hoverTimer=null;}};
+  const setPinned=value=>{pinned=value;entry.dataset.pinned=value?'true':'false';};
+  setPinned(pinnedInitially);
+  function showResult(result){
+    loaded=true;
+    const oldScroll=detail.querySelector('.recent-detail-scroll')?.scrollTop||0;
+    const heading=recentNote(recentNumber(result.records.length)+' of '+recentNumber(species.count)+' detections shown'+(order==='oldest'?' · oldest first.':' · newest first.'));
+    detail.replaceChildren(heading);
+    if(result.records.length){
+      const table=detailRecordTable(result.records);
+      detail.append(table);table.scrollTop=oldScroll;
+    }else detail.append(recentNote('No individual records currently available.'));
+    if(result.hasMore){
+      const more=document.createElement('button');more.type='button';more.textContent='Load next 100';
+      more.addEventListener('click',async()=>{
+        if(busy)return;
+        busy=true;more.disabled=true;more.textContent='Loading…';
+        try{
+          const data=await getSpeciesDetail(date,species,order,result.nextOffset);
+          const updated={records:[...result.records,...data.records],hasMore:data.hasMore,
+            nextOffset:data.nextOffset,searchLimited:data.searchLimited,count:species.count,loadedAt:Date.now()};
+          detailCache.set(key,updated);showResult(updated);
+        }catch{more.disabled=false;more.textContent='Retry loading more';}
+        finally{busy=false;}
+      });
+      detail.append(more);
+    }else if(result.searchLimited)detail.append(recentNote('The detail search limit has been reached.'));
+  }
+  async function load(){
+    if(loaded||busy)return;
+    busy=true;
+    const hit=detailCache.get(key);
+    if(hit&&hit.count===species.count&&Date.now()-hit.loadedAt<recentRefreshMs){
+      showResult(hit);busy=false;return;
+    }
+    detail.replaceChildren(recentNote('Loading detection times…'));
+    try{
+      const data=await getSpeciesDetail(date,species,order,0);
+      const result={records:data.records,hasMore:data.hasMore,nextOffset:data.nextOffset,
+        searchLimited:data.searchLimited,count:species.count,loadedAt:Date.now()};
+      detailCache.set(key,result);
+      if(detailCache.size>120)detailCache.delete(detailCache.keys().next().value);
+      showResult(result);
+    }catch{
+      detail.replaceChildren(recentNote('Detection times unavailable.'));
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.addEventListener('click',load);detail.append(retry);
+    }finally{busy=false;}
+  }
+  function open(){entry.open=true;load();}
+  // Hover on desktops after a short dwell; clicks pin the detail open and
+  // support touchscreens and keyboard users. Leaving a hover-only row closes it.
+  summary.addEventListener('pointerenter',event=>{
+    if(event.pointerType!=='mouse'||entry.open)return;
+    clearHover();hoverTimer=setTimeout(()=>{hoverTimer=null;open();},450);
+  });
+  entry.addEventListener('pointerleave',()=>{
+    clearHover();if(!pinned)entry.open=false;
+  });
+  summary.addEventListener('click',event=>{
+    event.preventDefault();clearHover();
+    if(pinned){setPinned(false);entry.open=false;}
+    else{setPinned(true);open();}
+  });
+  if(pinnedInitially)open();
+  return entry;
+}
+function renderRecentDays(data,force=false){
+  const list=el('records'),order=el('recentSort').value;
+  const signature=JSON.stringify([order,data.start,data.end,data.days]);
+  if(!force&&recentSignature===signature)return;
+  recentSignature=signature;
+  const pinnedKeys=new Set([...list.querySelectorAll('details[data-pinned="true"]')].map(x=>x.dataset.key));
+  const scroll=list.scrollTop;
+  const days=[...data.days].sort((a,b)=>order==='oldest'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+  const fragment=document.createDocumentFragment();
+  if(!days.length)fragment.append(recentNote('No detections recorded within the selected period.'));
+  for(const day of days){
+    const group=document.createElement('section');group.className='recent-day';
+    const heading=document.createElement('h3');heading.className='recent-day-title';
+    const date=document.createElement('span');date.textContent=dayLabel(day.date);
+    const total=document.createElement('span');total.className='recent-day-total';
+    total.textContent=recentNumber(day.totalDetections)+' detections · '+recentNumber(day.uniqueSpecies)+' species';
+    heading.append(date,total);group.append(heading);
+    // Least frequent species first within each day, so uncommon records
+    // remain easy to find even when one common species dominates.
+    for(const species of [...day.species].sort((a,b)=>Number(a.count)-Number(b.count)||
+      String(a.common_name||'').localeCompare(String(b.common_name||''),'en-GB'))){
+      const key=recentDetailKey(day.date,species.scientific_name,order);
+      group.append(makeRecentSpecies(day.date,species,order,pinnedKeys.has(key)));
+    }
+    if(day.unidentifiedDetections>0)group.append(recentNote(recentNumber(day.unidentifiedDetections)+' detections without a species summary.'));
+    fragment.append(group);
+  }
+  list.replaceChildren(fragment);list.scrollTop=force?0:scroll;
+}
+async function refreshRecentDays(force=false){
+  if(document.hidden&&!force)return;
+  const range=Number(el('recentRange').value);
+  if(recentPendingRange?.range===range)return;
+  if(!force&&Date.now()-recentLastAttempt<recentRefreshMs)return;
+  recentLastAttempt=Date.now();
+  const request=++recentDaysRequest;recentPendingRange={range,request};
+  const sameRange=recentData?.range===range;
+  if(!sameRange){
+    el('recentStatus').textContent='Loading daily detections…';
+    el('records').replaceChildren();recentSignature='';
+  }
+  try{
+    const data=await get('recent/daily',{days:String(range)});
+    if(request!==recentDaysRequest||Number(el('recentRange').value)!==range)return;
+    if(!Array.isArray(data.days)||typeof data.start!=='string'||typeof data.end!=='string'||
+      data.days.some(d=>!Array.isArray(d.species)||typeof d.date!=='string'))throw Error('Unexpected daily response');
+    recentData={...data,range};
+    const n=data.days.length;
+    el('recentStatus').textContent=n+' active day'+(n===1?'':'s')+' · '+dayLabel(data.start)+' – '+dayLabel(data.end);
+    renderRecentDays(recentData);
+  }catch{
+    if(request!==recentDaysRequest||Number(el('recentRange').value)!==range)return;
+    el('recentStatus').textContent=sameRange?'Daily update unavailable · Showing previous results.':'Unable to load daily detections · Retrying automatically.';
+  }finally{
+    if(recentPendingRange?.request===request)recentPendingRange=null;
+  }
+}
+el('recentRange').addEventListener('change',()=>refreshRecentDays(true));
+el('recentSort').addEventListener('change',()=>{if(recentData?.range===Number(el('recentRange').value))renderRecentDays(recentData,true);});
+async function refresh(){if(busy||document.hidden)return;busy=true;try{const s=await get('stats');if(typeof s.today!=='number')throw Error('Unexpected response');showStats(s);decorateTop(s);el('status').textContent=`Last updated ${timeFmt.format(new Date())} UK time · Refreshes every minute`;}catch(e){el('status').textContent='Unable to update. Previous data, if available, is retained. Retrying automatically.';}finally{busy=false;}}
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+refreshRecentDays();setInterval(refreshRecentDays,recentRefreshMs);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRecentDays();});
 
 const periods=['today','week','month','year'];
 const speciesCache=new Map();
