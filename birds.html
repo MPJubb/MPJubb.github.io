@@ -39,10 +39,22 @@ main{align-items:stretch}.panel:has(#records):last-child{align-self:stretch}th,t
 .recent-detail button:focus-visible{outline:2px solid var(--g2)}
 .recent-day .recent-count{min-width:2rem;text-align:right}
 @media(max-width:560px){.recent-day-title{flex-wrap:wrap}.recent-day-total{font-size:.66rem}}
+
+/* Today's five most detected species: keep the extra list within the existing card. */
+.today-top-five{border-top:1px solid #dce8df;margin-top:.55rem;padding-top:.4rem}
+.today-top-five h3{font-size:.83rem;line-height:1.25;color:var(--g1);margin:0 0 .28rem}
+.today-top-five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .7rem}
+.today-top-five li{display:grid;grid-template-columns:1.1rem minmax(0,1fr) auto;align-items:baseline;gap:.25rem;padding:.13rem .35rem;background:#f1f7f2;border-radius:4px;font-size:.78rem;line-height:1.25}
+.today-top-five li a{color:var(--g2);overflow-wrap:anywhere}
+.today-top-five li b{color:var(--g1);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.today-top-five li .top-five-rank{color:#52685a;font-size:.72rem}
+.today-top-five .note{margin:.25rem 0 0}
+@media(max-width:560px){.today-top-five ol{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body><header class="pagehead"><nav><a class="brand" href="index.html">🌿 Holies Wildlife Watch</a><a href="history.html">History</a><a href="bats.html">Bats</a><a href="birds.html">Birds</a><a href="weather.html">Weather</a><a href="wildlife.html">Wildlife</a><a href="river.html">River</a><a href="about.html">About</a></nav><div class="wrap"><p class="eyebrow">Holies Wildlife Watch</p><h1 style="font-size:clamp(2rem,5vw,3.5rem)">Bird records</h1><p>Sightings and audio detections across woodland, downland and riverbank.</p></div></header>
 <main><p class="status" id="status" role="status">Loading live detections…</p>
-<section class="panel"><h2>Bird of the day</h2><div class="species"><img id="photo" alt="" hidden><div><h3 id="name">Loading…</h3><p><i id="scientific"></i></p><p id="count"></p><p id="description"></p><a id="historyLink" hidden>Species history →</a><p class="note" id="photoNote"></p></div></div></section>
+<section class="panel" id="birdOfDayPanel"><h2>Bird of the day</h2><div class="species"><img id="photo" alt="" hidden><div><h3 id="name">Loading…</h3><p><i id="scientific"></i></p><p id="count"></p><p id="description"></p><a id="historyLink" hidden>Species history →</a><p class="note" id="photoNote"></p></div></div>
+<div class="today-top-five"><h3>Today’s top five · detections</h3><ol id="todayTopFive" aria-label="Today’s most detected bird species"></ol><p class="note" id="todayTopFiveStatus" role="status">Loading today’s rankings…</p></div></section>
 <div class="stats-stack"><section class="panel"><h2>Detection totals</h2><div class="stats"><div class="stat"><b id="today">—</b>Today</div><div class="stat"><b id="week">—</b>This week</div><div class="stat"><b id="month">—</b>This month</div><div class="stat"><b id="year">—</b>This year</div></div><p class="note">UK local time · Week starts Monday · Counts are acoustic detections, not individual animals. Totals include imported historical records and live detections.</p></section>
 <section class="panel"><h2>Species diversity</h2><div class="stats"><div class="stat"><b id="div-today">—</b>Today</div><div class="stat"><b id="div-week">—</b>This week</div><div class="stat"><b id="div-month">—</b>This month</div><div class="stat"><b id="div-year">—</b>This year</div></div><p class="note">Different species identified acoustically, including imported records. Identifications are not independently verified.</p></section></div>
 <section class="panel"><h2>Species rankings</h2><label for="rankPeriod">Period: </label><select id="rankPeriod" style="font:inherit;padding:.5rem;border:1px solid #8ca99a;border-radius:8px;margin-bottom:1rem"><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="year" selected>This year</option><option value="all">All time</option></select><p id="rankStatus" class="note" role="status">Loading…</p><div class="tablewrap" tabindex="0" aria-label="Scrollable species rankings"><table><thead><tr><th>Rank</th><th>Species</th><th>Detections</th></tr></thead><tbody id="rankRows"></tbody></table></div></section>
@@ -251,12 +263,29 @@ async function refresh(){if(busy||document.hidden)return;busy=true;try{const s=a
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 refreshRecentDays();setInterval(refreshRecentDays,recentRefreshMs);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRecentDays();});
 
+
+function renderTodayTopFive(data){
+ const list=el('todayTopFive'),status=el('todayTopFiveStatus');
+ const top=[...data.species].filter(s=>Number(s.count)>0).sort((a,b)=>Number(b.count)-Number(a.count)||String(a.common_name||'').localeCompare(String(b.common_name||''),'en-GB')).slice(0,5);
+ const fragment=document.createDocumentFragment();
+ for(const [i,s] of top.entries()){
+   const row=document.createElement('li'),rank=document.createElement('span'),name=document.createElement(s.scientific_name?'a':'span'),count=document.createElement('b');
+   rank.className='top-five-rank';rank.textContent=(i+1)+'.';
+   if(s.scientific_name)name.href=historyURL(s.scientific_name);
+   name.textContent=s.common_name||s.scientific_name||'Unknown species';
+   count.textContent=Number(s.count).toLocaleString('en-GB');count.setAttribute('aria-label',count.textContent+' detections');
+   row.append(rank,name,count);fragment.append(row);
+ }
+ list.replaceChildren(fragment);
+ status.textContent=top.length?'':'No bird detections recorded today.';
+ status.hidden=top.length>0;
+}
 const periods=['today','week','month','year'];
 const speciesCache=new Map();
 let speciesBusy=false, rankVersion=0;
 async function fetchSpecies(p){const r=await fetch(`${api}/species?type=${type}&period=${p}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(`HTTP ${r.status}`);const d=await r.json();if(!Array.isArray(d.species)||typeof d.uniqueSpecies!=='number')throw Error('Invalid species response');speciesCache.set(p,d);return d;}
 function renderRanking(d){rankSpecies(d);}
 async function changeRanking(){const p=el('rankPeriod').value,v=++rankVersion;el('rankRows').replaceChildren();el('rankStatus').textContent='Loading…';try{const d=speciesCache.get(p)||await fetchSpecies(p);if(v===rankVersion)renderRanking(d);}catch{if(v===rankVersion)el('rankStatus').textContent='Unable to load rankings. Retrying automatically.';}}
-async function refreshSpecies(){if(speciesBusy||document.hidden)return;speciesBusy=true;try{const selected=el('rankPeriod').value;const results=await Promise.allSettled([...new Set([...periods,selected])].map(fetchSpecies));for(const p of periods){const d=speciesCache.get(p);if(d)el('div-'+p).textContent=d.uniqueSpecies.toLocaleString('en-GB');}const current=el('rankPeriod').value;const d=speciesCache.get(current);if(d)renderRanking(d);if(results.some(r=>r.status==='rejected'))el('rankStatus').textContent+=' · Some data may be stale; retrying automatically.';}finally{speciesBusy=false;}}
+async function refreshSpecies(){if(speciesBusy||document.hidden)return;speciesBusy=true;try{const selected=el('rankPeriod').value;const results=await Promise.allSettled([...new Set([...periods,selected])].map(fetchSpecies));if(results[0].status==='fulfilled'){renderTodayTopFive(results[0].value);}else{const status=el('todayTopFiveStatus');status.hidden=false;status.textContent=el('todayTopFive').children.length?'Today’s rankings could not refresh · Previous results shown.':'Today’s rankings unavailable · Retrying automatically.';}for(const p of periods){const d=speciesCache.get(p);if(d)el('div-'+p).textContent=d.uniqueSpecies.toLocaleString('en-GB');}const current=el('rankPeriod').value;const d=speciesCache.get(current);if(d)renderRanking(d);if(results.some(r=>r.status==='rejected'))el('rankStatus').textContent+=' · Some data may be stale; retrying automatically.';}finally{speciesBusy=false;}}
 el('rankPeriod').addEventListener('change',changeRanking);refreshSpecies();setInterval(refreshSpecies,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSpecies();});
 </script></body></html>
