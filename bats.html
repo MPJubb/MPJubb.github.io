@@ -6,14 +6,28 @@
 main{padding: .75rem 3vw 1rem;max-width:1300px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}.status{grid-column:1/-1;margin:0;font-size:.78rem;line-height:1.4}.panel{min-width:0;margin:0;padding:.7rem .85rem;border-top:4px solid var(--g3);border-radius:var(--r)}.panel h2{font-size:1.1rem;line-height:1.3;margin:0 0 .45rem}.species{gap:.7rem;flex-wrap:nowrap;min-height:82px}.species img{width:112px;height:82px;flex-shrink:0;object-fit:contain;border-radius:8px}.species>div{min-width:0;overflow-wrap:anywhere}.species h3{font-size:1.05rem;line-height:1.25}.species p{font-size:.85rem;line-height:1.35}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}.stat{padding:.35rem .2rem;border-radius:8px;font-size:.75rem;line-height:1.35}.stat b{font-size:clamp(1rem,2vw,1.5rem);line-height:1.3}.note{font-size:.73rem;line-height:1.35;margin-top:.35rem}.tablewrap{max-height:330px;overflow:auto}table{min-width:0;font-size:.82rem;line-height:1.35}th,td{padding:.3rem .45rem}thead th{z-index:1}#rankPeriod{font-size:.8rem!important;padding:.25rem .45rem!important;margin-bottom:.25rem!important}label[for=rankPeriod]{font-size:.8rem}#rankStatus{margin-bottom:.3rem}.panel:has(#div-today){grid-column:1/-1}.panel:has(#records):last-child{align-self:start}body:has(#rankRows) .panel:has(#records){grid-column:auto}body:not(:has(#rankRows)) .panel:has(#records){grid-column:1/-1}
 @media(max-width:850px){main{grid-template-columns:1fr}.panel{grid-column:1!important}.tablewrap{max-height:320px}}@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.species img{width:90px;height:72px}.panel{padding:.6rem}.tablewrap table{min-width:340px}}
 main{align-items:stretch}.panel:has(#records):last-child{align-self:stretch}th,td{padding:.22rem .4rem}.rank-name{display:flex;align-items:center;gap:.4rem}.rank-name img{width:32px;height:32px;object-fit:cover;border-radius:5px;flex:none}.rank-name small{display:block;font-size:.65rem;line-height:1.2;color:#52685a}.rank-name a{color:var(--g2)}#description{margin-top:.25rem}#historyLink{font-size:.75rem;color:var(--g2)}.quality-notice{font-size:.76rem;line-height:1.4;padding:.4rem .65rem;margin:0 0 .4rem;background:#f0f6f2;border-left:3px solid #39764e;color:#254b35;border-radius:4px}.quality-notice[hidden]{display:none!important}
-/* Match the homepage desktop width; retain existing mobile rules. */
-@media (min-width: 961px) {
-  main { width: 90%; max-width: 1700px; padding-left: 0; padding-right: 0; }
-}
+/* Nightly activity: reuse the existing compact species card. */
+.nightly-reference{font-size:.78rem;line-height:1.35;color:#3f5a48;margin:0 0 .35rem}
+.nightly-date{font-size:.85rem;line-height:1.3;font-weight:600;color:var(--g1);margin:.1rem 0 .3rem}
+.nightly-metrics{display:flex;flex-wrap:wrap;gap:.3rem .9rem;padding:.35rem .5rem;margin:0 0 .4rem;border-radius:6px;background:#f0f6f2;font-size:.78rem;color:#254b35;line-height:1.3}
+.nightly-metrics b{font-size:1.05rem}
+.nightly-top-label{font-size:.68rem;color:#52685a;margin:0 0 .2rem}
+#nightlyPanel .species{gap:.55rem}
+#nightlyPanel .species p{margin:.1rem 0}
+#nightlyPanel .species h3{margin:0}
+#nightlyPanel .species .note{font-size:.68rem}
+#nightlyPanel #description{font-size:.78rem}
+#nightlyNote{margin-top:.4rem}
 </style></head>
 <body><header class="pagehead"><nav><a class="brand" href="index.html">🌿 Holies Wildlife Watch</a><a href="history.html">History</a><a href="bats.html">Bats</a><a href="birds.html">Birds</a><a href="weather.html">Weather</a><a href="wildlife.html">Wildlife</a><a href="river.html">River</a><a href="about.html">About</a></nav><div class="wrap"><p class="eyebrow">Holies Wildlife Watch</p><h1 style="font-size:clamp(2rem,5vw,3.5rem)">Bat records</h1><p>Echolocation recordings from the Holies bat detector.</p></div></header>
 <main><p class="status" id="status" role="status">Loading live detections…</p>
-<div class="quality-notice" style="grid-column:1/-1"><div>The published bat dataset is subject to ongoing review. Identified false positives are excluded from public statistics. Individual automated detections may still be incorrect.</div><div id="exclusionNotice" hidden></div></div><section class="panel"><h2>Bat of the day</h2><div class="species"><img id="photo" alt="" hidden><div><h3 id="name">Loading…</h3><p><i id="scientific"></i></p><p id="count"></p><p id="description"></p><a id="historyLink" hidden>Species history →</a><p class="note" id="photoNote"></p></div></div></section>
+<div class="quality-notice" style="grid-column:1/-1"><div>The eight bat species recorded in the current reviewed dataset have been confirmed locally through BTO analysis. Individual automated detections may still be incorrect.</div><div id="exclusionNotice" hidden></div></div><section class="panel" id="nightlyPanel"><h2>Nightly bat activity</h2>
+<p id="nightlyReference" class="nightly-reference" role="status">Loading nightly activity…</p>
+<div id="nightlyDetails" hidden>
+<p class="nightly-date" id="nightlyDate"></p>
+<div class="nightly-metrics"><span><b id="nightlyDetections">—</b> detections</span><span><b id="nightlySpecies">—</b> species</span></div>
+<p id="nightlyTopLabel" class="nightly-top-label">Most detected species</p>
+<div class="species"><img id="photo" alt="" hidden><div><h3 id="name">Loading…</h3><p><i id="scientific"></i></p><p id="count"></p><p id="description"></p><a id="historyLink" hidden>Species history →</a><p class="note" id="photoNote"></p></div></div></div><p class="note" id="nightlyNote">Sunset to sunrise · UK local time</p></section>
 <section class="panel"><h2>Detection totals</h2><div class="stats"><div class="stat"><b id="today">—</b>Today</div><div class="stat"><b id="week">—</b>This week</div><div class="stat"><b id="month">—</b>This month</div><div class="stat"><b id="year">—</b>This year</div></div><p class="note">UK local time · Week starts Monday · Counts are acoustic detections, not individual animals. Totals include records collected since the database was connected.</p></section>
 <section class="panel"><h2>Species diversity</h2><div class="stats"><div class="stat"><b id="div-today">—</b>Today</div><div class="stat"><b id="div-week">—</b>This week</div><div class="stat"><b id="div-month">—</b>This month</div><div class="stat"><b id="div-year">—</b>This year</div></div><p class="note">Different species identified acoustically, including imported records. Individual automated detections are not independently verified.</p></section>
 <section class="panel"><h2>Species rankings</h2><label for="rankPeriod">Period: </label><select id="rankPeriod" style="font:inherit;padding:.5rem;border:1px solid #8ca99a;border-radius:8px;margin-bottom:1rem"><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="year" selected>This year</option><option value="all">All time</option></select><p id="rankStatus" class="note" role="status">Loading…</p><div class="tablewrap" tabindex="0" aria-label="Scrollable species rankings"><table><thead><tr><th>Rank</th><th>Species</th><th>Detections</th></tr></thead><tbody id="rankRows"></tbody></table></div></section>
@@ -60,11 +74,86 @@ async function showPhoto(t){
   if(!t.scientific_name)return;note.textContent='Looking up photograph…';
   try{const p=await lookupPhoto(t.scientific_name);if(version!==photoVersion)return;if(!p){note.textContent='Photograph unavailable';return;}display(p.url);note.replaceChildren(document.createTextNode('Species reference photograph · '+p.author+' · '),safeLink(p.license,p.licenseUrl),document.createTextNode(' · '),safeLink('Source',p.source));}catch{if(version===photoVersion){note.textContent='Photograph unavailable';photoKey='';}}
 }
-function showStats(s){for(const p of ['today','week','month','year'])el(p).textContent=Number(s[p]).toLocaleString('en-GB');const t=s.topSpecies;el('name').textContent=t?.common_name||'No detections today';el('scientific').textContent=t?.scientific_name||'';el('count').textContent=t?`${t.count} detection${t.count===1?'':'s'}`:'';if(!photos[t?.scientific_name])showPhoto(t);else {photoVersion++;photoKey="";}}
+function showStats(s){for(const p of ['today','week','month','year'])el(p).textContent=Number(s[p]).toLocaleString('en-GB');}
+
+// Independently refresh the sunset-to-sunrise summary. Calendar-day totals
+// and the recent detection list retain their original meaning and behaviour.
+let nightlyBusy=false, nightlyLastAttempt=0, nightlyHasData=false;
+const nightlyRefreshMs=120000;
+const nightDateFmt=new Intl.DateTimeFormat('en-GB',{
+  timeZone:'Europe/London',day:'numeric',month:'short',year:'numeric'
+});
+function nightDates(n){
+  const a=new Date(n.nightDate+'T12:00:00Z'), b=new Date(n.morningDate+'T12:00:00Z');
+  return typeof nightDateFmt.formatRange==='function'
+    ?nightDateFmt.formatRange(a,b)
+    :nightDateFmt.format(a)+' – '+nightDateFmt.format(b);
+}
+function renderNightly(d){
+  const ref=d.referenceNight, shown=d.displayNight;
+  if(!ref||typeof ref.totalDetections!=='number'||typeof d.displayKind!=='string'
+    ||(shown&&(typeof shown.totalDetections!=='number'||typeof shown.uniqueSpecies!=='number')))
+    throw Error('Unexpected nightly response');
+
+  const quiet=ref.inProgress?'No bat detections so far tonight':'No bat detections last night';
+  const reference=el('nightlyReference');
+  const details=el('nightlyDetails');
+  el('nightlyNote').textContent='Sunset to sunrise (estimated) · UK local time · Refreshes every 2 minutes';
+  if(!shown){
+    reference.textContent=d.searchLimited
+      ?quiet+'. Earlier activity could not be located within the search limit.'
+      :quiet+'. No earlier overnight detections recorded.';
+    reference.hidden=false;
+    details.hidden=true;
+    showPhoto(null);
+    decorateTop({topSpecies:null});
+    return;
+  }
+
+  const label=d.displayKind==='tonight'?'Tonight (in progress)'
+    :d.displayKind==='last_night'?'Last night':'Most recent active night';
+  reference.textContent=d.isFallback?quiet+'.':'';
+  reference.hidden=!d.isFallback;
+  el('nightlyDate').textContent=label+' · '+nightDates(shown);
+  el('nightlyDetections').textContent=shown.totalDetections.toLocaleString('en-GB');
+  el('nightlySpecies').textContent=shown.uniqueSpecies.toLocaleString('en-GB');
+  details.hidden=false;
+  const t=shown.topSpecies;
+  el('nightlyTopLabel').hidden=!t;
+  el('name').textContent=t?.common_name||'No identified species';
+  el('scientific').textContent=t?.scientific_name||'';
+  el('count').textContent=t
+    ?t.count.toLocaleString('en-GB')+' detection'+(t.count===1?'':'s')+' that night':'';
+  if(photos[t?.scientific_name]){
+    photoVersion++;photoKey='';
+    decorateTop({topSpecies:t});
+  }else{
+    // Use the existing credited photograph lookup rather than an uncredited
+    // image URL in the detection record.
+    showPhoto(t?{...t,image:null}:null);
+    decorateTop({topSpecies:t});
+  }
+}
+async function refreshNightly(){
+  if(nightlyBusy||document.hidden||Date.now()-nightlyLastAttempt<nightlyRefreshMs)return;
+  nightlyBusy=true;nightlyLastAttempt=Date.now();
+  try{
+    const d=await get('bats/nightly');
+    renderNightly(d);
+    nightlyHasData=true;
+  }catch{
+    el('nightlyReference').hidden=false;
+    el('nightlyReference').textContent=nightlyHasData
+      ?'Nightly update unavailable · Showing previous results.'
+      :'Nightly activity temporarily unavailable · Retrying automatically.';
+  }finally{nightlyBusy=false;}
+}
+
 el('photo').addEventListener('error',()=>{el('photo').hidden=true;el('photoNote').textContent='Photograph unavailable';});
 function showRecords(rows){const body=el('records');body.replaceChildren();if(!rows.length){const td=body.insertRow().insertCell();td.colSpan=4;td.textContent='No detections yet';return;}for(const d of rows){const row=body.insertRow();const dt=new Date(d.timestamp);for(const v of [dateFmt.format(dt),timeFmt.format(dt),d.common_name,d.confidence==null?'—':`${Math.round(d.confidence*100)}%`])row.insertCell().textContent=v;}}
-async function refresh(){if(busy||document.hidden)return;busy=true;try{const [s,r]=await Promise.all([get('stats'),get('detections')]);if(!Array.isArray(r)||typeof s.today!=='number')throw Error('Unexpected response');el("exclusionNotice").textContent=s.exclusionNote||"";el("exclusionNotice").hidden=!s.exclusionNote;showStats(s);decorateTop(s);showRecords(r);el('status').textContent=`Last updated ${timeFmt.format(new Date())} UK time · Refreshes every minute`;}catch(e){el('status').textContent='Unable to update. Previous data, if available, is retained. Retrying automatically.';}finally{busy=false;}}
+async function refresh(){if(busy||document.hidden)return;busy=true;try{const [s,r]=await Promise.all([get('stats'),get('detections')]);if(!Array.isArray(r)||typeof s.today!=='number')throw Error('Unexpected response');el("exclusionNotice").textContent=s.exclusionNote||"";el("exclusionNotice").hidden=!s.exclusionNote;showStats(s);showRecords(r);el('status').textContent=`Last updated ${timeFmt.format(new Date())} UK time · Refreshes every minute`;}catch(e){el('status').textContent='Unable to update. Previous data, if available, is retained. Retrying automatically.';}finally{busy=false;}}
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+refreshNightly();setInterval(refreshNightly,nightlyRefreshMs);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNightly();});
 const periods=['today','week','month','year'];
 const speciesCache=new Map();
 let speciesBusy=false, rankVersion=0;
